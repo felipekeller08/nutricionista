@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dra. Nutri | Nutricionista — IMC, Dicas e Acompanhamento</title>
+  <meta name="description" content="Site da Nutricionista Dra. Helena Prado: calculadora de IMC, dicas personalizadas, serviços clínicos e esportivos, depoimentos, blog e contato." />
+  <meta name="theme-color" content="#16a34a" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dra. Helena Prado | Nutricionista" />
+  <meta property="og:description" content="Calculadora de IMC com dicas automáticas e conteúdo completo de nutrição." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1556911261-6bd341186b7a?q=80&w=1200&auto=format&fit=crop" />
+  <meta property="og:locale" content="pt_BR" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dra. Helena Prado | Nutricionista" />
+  <meta name="twitter:description" content="Calculadora de IMC com dicas automáticas e conteúdo completo de nutrição." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1556911261-6bd341186b7a?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'ui-sans-serif', 'system-ui'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)'
+          },
+          backdropBlur: {
+            xs: '2px'
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    /* Glass */
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); }
+    .dark .glass { background: rgba(20,20,20,0.55); }
+    /* Focus ring */
+    :focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+    /* Smooth fade-in */
+    [data-animate] { opacity: 0; transform: translateY(12px); }
+    .show { opacity: 1 !important; transform: translateY(0) !important; transition: all .6s cubic-bezier(.2,.7,.2,1); }
+    /* Spotlight */
+    #spotlight input { outline: none; }
+    /* Range bands for chart */
+    .band { position:absolute; left:0; right:0; opacity:.08; }
+  </style>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dietitian",
+    "name": "Dra. Helena Prado",
+    "image": "https://images.unsplash.com/photo-1580281658629-47d94d6b3b23?q=80&w=800&auto=format&fit=crop",
+    "description": "Nutricionista clínica e esportiva. Avaliação, plano alimentar personalizado e acompanhamento.",
+    "telephone": "+55 11 99999-9999",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "openingHours": "Mo-Fr 09:00-19:00",
+    "sameAs": [
+      "https://instagram.com/helena.nutri",
+      "https://www.facebook.com/helena.nutri",
+      "https://www.linkedin.com/in/helena-nutri"
+    ]
+  }
+  </script>
+</head>
+<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-body">
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <nav aria-label="Primária" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-4 mb-3 flex items-center justify-between rounded-2xl glass px-4 py-3 shadow-soft border border-white/50 dark:border-white/10">
+        <a href="#home" class="flex items-center gap-3" aria-label="Voltar ao topo">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 grid place-content-center text-white shadow-soft"><i class="fa-solid fa-leaf"></i></div>
+          <div class="leading-tight">
+            <p class="font-display text-lg font-semibold">Dra. Nutri</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">CRN 00000 | Nutrição Clínica & Esportiva</p>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#imc" class="hover:text-brand-600">IMC</a>
+          <a href="#dicas" class="hover:text-brand-600">Dicas</a>
+          <a href="#servicos" class="hover:text-brand-600">Serviços</a>
+          <a href="#depoimentos" class="hover:text-brand-600">Depoimentos</a>
+          <a href="#blog" class="hover:text-brand-600">Blog</a>
+          <a href="#contato" class="hover:text-brand-600">Contato</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" class="rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-900" aria-pressed="false" aria-label="Alternar tema">
+            <span class="sr-only">Tema</span><i class="fa-solid fa-moon"></i>
+          </button>
+          <button id="ctaAgendarTop" class="rounded-xl bg-brand-600 px-4 py-2 text-white shadow-soft hover:bg-brand-700 focus-visible:outline-brand-500" aria-haspopup="dialog" aria-controls="modalAgendar">Agendar</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative isolate overflow-hidden pt-40">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/70 via-white to-white dark:from-slate-900 dark:via-slate-950 dark:to-slate-950"></div>
+    <div class="pointer-events-none absolute -top-32 right-1/2 -z-10 transform-gpu blur-3xl" aria-hidden="true">
+      <div class="aspect-[1108/632] w-[68rem] bg-gradient-to-tr from-brand-300 to-brand-600 opacity-30 dark:opacity-20" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 md:grid-cols-2">
+        <div data-animate>
+          <p class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 backdrop-blur dark:bg-slate-900/50 dark:text-slate-300 dark:ring-slate-800">
+            <i class="fa-solid fa-sparkles"></i> Bem-vinda(o) — saúde que cabe na sua rotina
+          </p>
+          <h1 class="mt-4 font-display text-4xl font-extrabold leading-tight sm:text-5xl">
+            Nutrição personalizada para <span class="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">resultados reais</span>
+          </h1>
+          <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+            Avaliação completa, plano alimentar sob medida e acompanhamento contínuo. Comece agora pelo seu <strong>IMC</strong> e receba <strong>dicas automáticas</strong> de acordo com seu resultado.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#imc" class="rounded-xl bg-brand-600 px-5 py-3 text-white shadow-soft hover:bg-brand-700">
+              Calcular meu IMC
+            </a>
+            <button id="ctaAgendarHero" class="rounded-xl border border-slate-200 px-5 py-3 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900">
+              Agendar consulta
+            </button>
+          </div>
+          <ul class="mt-6 grid grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600"></i> Nutrição Clínica e Esportiva</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600"></i> Teleconsulta disponível</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600"></i> Evidência científica</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600"></i> Acompanhamento humano</li>
+          </ul>
+        </div>
+        <div class="relative" data-animate>
+          <div class="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-brand-300/30 to-brand-500/30 blur-2xl"></div>
+          <img class="relative w-full rounded-3xl shadow-soft" loading="lazy" src="/img/hero.png" alt="Mesa com alimentos naturais, legumes e frutas frescas preparados por nutricionista" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMC Section -->
+  <section id="imc" class="relative py-20">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white to-brand-50 dark:from-slate-950 dark:to-slate-900"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold sm:text-4xl">Calculadora de <span class="text-brand-600">IMC</span></h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Descubra sua faixa e receba recomendações personalizadas automaticamente.</p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-5">
+        <!-- Form -->
+        <form id="formIMC" class="md:col-span-3 rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-soft backdrop-blur dark:border-slate-800 dark:bg-slate-900/50" aria-describedby="descricaoIMC">
+          <p id="descricaoIMC" class="sr-only">Preencha peso e altura para calcular IMC. Suporta unidades métricas e imperiais.</p>
+          <fieldset class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="peso" class="mb-1 block text-sm font-medium">Peso <span class="text-slate-500">(kg)</span></label>
+              <input id="peso" name="peso" inputmode="decimal" type="number" step="0.1" min="20" max="400" required class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800" placeholder="Ex: 72.5" />
+              <p class="mt-1 text-xs text-slate-500">Intervalo válido: 20–400 kg</p>
+            </div>
+            <div>
+              <label for="altura" class="mb-1 block text-sm font-medium">Altura <span class="text-slate-500">(cm)</span></label>
+              <input id="altura" name="altura" inputmode="decimal" type="number" step="0.1" min="100" max="250" required class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800" placeholder="Ex: 175" />
+              <p class="mt-1 text-xs text-slate-500">Intervalo válido: 100–250 cm</p>
+            </div>
+          </fieldset>
+
+          <details class="mt-4 rounded-xl border border-slate-200 p-4 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50">
+            <summary class="cursor-pointer select-none text-sm font-medium">Opções avançadas (unidades imperiais)</summary>
+            <div class="mt-3 grid gap-4 sm:grid-cols-3" aria-live="polite">
+              <div>
+                <label for="pesoLb" class="mb-1 block text-sm">Peso (lb)</label>
+                <input id="pesoLb" type="number" step="0.1" min="44" max="880" class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" placeholder="Ex: 160" />
+              </div>
+              <div>
+                <label for="alturaFt" class="mb-1 block text-sm">Altura (ft)</label>
+                <input id="alturaFt" type="number" step="1" min="3" max="8" class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" placeholder="Ex: 5" />
+              </div>
+              <div>
+                <label for="alturaIn" class="mb-1 block text-sm">Altura (in)</label>
+                <input id="alturaIn" type="number" step="0.5" min="0" max="11" class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" placeholder="Ex: 9" />
+              </div>
+            </div>
+            <button type="button" id="btnConverter" class="mt-3 rounded-lg border px-3 py-2 text-sm hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Converter p/ Métrico</button>
+          </details>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button class="rounded-xl bg-brand-600 px-5 py-3 text-white shadow-soft hover:bg-brand-700" type="submit">Calcular IMC</button>
+            <button class="rounded-xl border px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800" type="reset" id="btnReset">Recalcular</button>
+            <button class="rounded-xl border px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800" type="button" id="btnSalvar">Salvar resultado</button>
+            <button class="rounded-xl border px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800" type="button" id="btnShare">Compartilhar</button>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
+            <div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-900/50 dark:ring-slate-800">
+              <p class="text-xs text-slate-500">Seu IMC</p>
+              <p id="outIMC" class="text-3xl font-bold">—</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-900/50 dark:ring-slate-800">
+              <p class="text-xs text-slate-500">Classificação</p>
+              <p id="outClass" class="text-lg font-semibold">—</p>
+            </div>
+            <div class="relative rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-900/50 dark:ring-slate-800">
+              <p class="text-xs text-slate-500">Visualização</p>
+              <canvas id="chartIMC" width="320" height="80" class="mt-2 w-full"></canvas>
+              <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                <div class="band top-[18%] bottom-[70%] bg-red-600"></div>
+                <div class="band top-[37%] bottom-[52%] bg-green-600"></div>
+                <div class="band top-[52%] bottom-[18%] bg-yellow-500"></div>
+                <div class="band top-[82%] bottom-[0%] bg-orange-600"></div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Painel explicativo -->
+        <aside class="md:col-span-2 rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-soft backdrop-blur dark:border-slate-800 dark:bg-slate-900/50" data-animate>
+          <h3 class="font-display text-xl font-bold">Como interpretar o IMC</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">O Índice de Massa Corporal relaciona seu peso à sua altura. Ele não substitui avaliação individualizada — composição corporal, histórico clínico e hábitos importam!</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-red-600"></span> <span><strong>Abaixo de 18,5</strong>: atenção a ingestão calórica e qualidade protéica.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-green-600"></span> <span><strong>18,5–24,9</strong>: manutenção, hábitos consistentes.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-yellow-500"></span> <span><strong>25–29,9</strong>: ajuste gradual de rotina.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-orange-600"></span> <span><strong>≥ 30</strong>: acompanhamento profissional e estratégia segura.</span></li>
+          </ul>
+          <p class="mt-4 text-xs text-slate-500">Aviso: conteúdo educativo. Procure atendimento personalizado.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dicas Section (Tabs dinâmicas) -->
+  <section id="dicas" class="relative py-20">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 to-white dark:from-slate-900 dark:to-slate-950"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold sm:text-4xl">Dicas personalizadas</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Abrimos automaticamente a aba certa com base no seu IMC.</p>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-soft backdrop-blur dark:border-slate-800 dark:bg-slate-900/50" data-animate>
+        <div role="tablist" aria-label="Categorias de dicas" class="flex flex-wrap gap-2">
+          <button role="tab" id="tab-abaixo" aria-controls="panel-abaixo" class="tab rounded-xl border px-4 py-2 data-[active=true]:bg-red-600 data-[active=true]:text-white hover:bg-red-50 dark:hover:bg-red-900/20" data-key="abaixo">Abaixo do peso</button>
+          <button role="tab" id="tab-ideal" aria-controls="panel-ideal" class="tab rounded-xl border px-4 py-2 data-[active=true]:bg-green-600 data-[active=true]:text-white hover:bg-green-50 dark:hover:bg-green-900/20" data-key="ideal">Peso ideal</button>
+          <button role="tab" id="tab-acima" aria-controls="panel-acima" class="tab rounded-xl border px-4 py-2 data-[active=true]:bg-yellow-500 data-[active=true]:text-white hover:bg-yellow-50 dark:hover:bg-yellow-900/20" data-key="acima">Acima do peso / Obesidade</button>
+        </div>
+
+        <div class="mt-6 space-y-6">
+          <!-- Abaixo -->
+          <section id="panel-abaixo" role="tabpanel" aria-labelledby="tab-abaixo" hidden>
+            <div class="grid gap-6 md:grid-cols-3">
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Superávit calórico controlado</h3>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Priorize aumento gradual de 200–300 kcal/dia com foco em qualidade.</p>
+                <ul class="mt-3 list-disc pl-5 text-sm">
+                  <li>Pães integrais com pasta de amendoim</li>
+                  <li>Iogurte + granola + frutas secas</li>
+                  <li>Smoothies com leite, aveia e banana</li>
+                </ul>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Densidade energética inteligente</h3>
+                <p class="mt-1 text-sm">Inclua azeite, abacate, castanhas e queijos magros em preparações.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Exemplo de prato</h3>
+                <p class="mt-1 text-sm">Arroz integral, feijão, frango grelhado, legumes salteados + fio de azeite; suco natural.</p>
+              </article>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#contato" class="rounded-xl bg-brand-600 px-4 py-2 text-white hover:bg-brand-700">Agendar consulta</a>
+              <p class="text-xs text-slate-500">Acompanhamento clínico recomenda-se quando houver perda de peso não intencional.</p>
+            </div>
+          </section>
+
+          <!-- Ideal -->
+          <section id="panel-ideal" role="tabpanel" aria-labelledby="tab-ideal" hidden>
+            <div class="grid gap-6 md:grid-cols-3">
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Manutenção inteligente</h3>
+                <p class="mt-1 text-sm">Prato equilibrado: 1/2 verduras e legumes, 1/4 proteína, 1/4 carboidrato integral.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Sono, água e rotina</h3>
+                <p class="mt-1 text-sm">7–9h de sono, 30–35 ml/kg de água, atividade física 150 min/sem.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Erros comuns</h3>
+                <ul class="mt-2 list-disc pl-5 text-sm">
+                  <li>Pular refeições e compensar à noite</li>
+                  <li>Baixa ingestão de fibras</li>
+                  <li>Álcool frequente</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- Acima -->
+          <section id="panel-acima" role="tabpanel" aria-labelledby="tab-acima" hidden>
+            <div class="grid gap-6 md:grid-cols-3">
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Déficit sustentável</h3>
+                <p class="mt-1 text-sm">Redução de 300–500 kcal/dia com foco em saciedade e prazer em comer.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Alimentos in natura</h3>
+                <p class="mt-1 text-sm">Priorize feijão, arroz, ovos, carnes magras, frutas, legumes, raízes.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Sinais de alerta</h3>
+                <p class="mt-1 text-sm">Apneia do sono, hipertensão, glicemia alterada: encaminhamento médico.</p>
+              </article>
+            </div>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Exemplo de prato</h3>
+                <p class="mt-1 text-sm">Salada colorida + frango/peixe grelhado + carboidrato integral (arroz/mandioca) em porção moderada.</p>
+              </article>
+              <article class="rounded-2xl border p-5 hover:shadow-soft dark:border-slate-800">
+                <h3 class="font-semibold">Estratégias comportamentais</h3>
+                <ul class="mt-2 list-disc pl-5 text-sm">
+                  <li>Registro alimentar consciente 3x/sem</li>
+                  <li>Ambiente sem gatilhos (planeje compras)</li>
+                  <li>Mindful eating 1 refeição/dia</li>
+                </ul>
+              </article>
+            </div>
+            <div class="mt-6">
+              <a href="#contato" class="rounded-xl bg-brand-600 px-4 py-2 text-white hover:bg-brand-700">Agendar consulta</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <div class="relative" data-animate>
+          <img src="/img/nutri.jpg" alt="Nutricionista sorrindo no consultório com jaleco" class="w-full rounded-3xl shadow-soft" loading="lazy" />
+          <div class="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+            <p class="text-sm"><strong>+2.000</strong> atendimentos concluídos</p>
+          </div>
+        </div>
+        <div data-animate>
+          <h2 class="font-display text-3xl font-extrabold">Sobre mim</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-300">Sou a <strong>Dra. Nutri</strong>, Nutricionista Clínica e Esportiva. Acredito em planos realistas, que respeitam sua cultura alimentar e rotina. Sem terrorismo nutricional, sem dietas da moda — com ciência, acolhimento e consistência.</p>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+            <li class="rounded-2xl border p-4 dark:border-slate-800"><i class="fa-solid fa-graduation-cap text-brand-600"></i> Especialização em Comportamento Alimentar</li>
+            <li class="rounded-2xl border p-4 dark:border-slate-800"><i class="fa-solid fa-dumbbell text-brand-600"></i> Experiência com atletas amadores</li>
+            <li class="rounded-2xl border p-4 dark:border-slate-800"><i class="fa-solid fa-heart text-brand-600"></i> Abordagem centrada na pessoa</li>
+            <li class="rounded-2xl border p-4 dark:border-slate-800"><i class="fa-solid fa-seedling text-brand-600"></i> Educação alimentar sustentável</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="relative py-20">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white to-brand-50 dark:from-slate-950 dark:to-slate-900"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold">Serviços</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Atendimento presencial e online com foco em resultado e bem-estar.</p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-scale-balanced text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Emagrecimento</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Plano alimentar flexível com déficit sustentável e estratégias comportamentais.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-bolt text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Nutrição Esportiva</h3>
+          <p class="text-sm">Performance, recuperação, periodização de carboidratos e hidratação.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-venus text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Saúde da Mulher</h3>
+          <p class="text-sm">Ciclo, TPM, gestação, climatério — suporte personalizado.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-children text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Nutrição Infantil</h3>
+          <p class="text-sm">Introdução alimentar, seletividade e rotina familiar.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-ban text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Intolerâncias/Restritivas</h3>
+          <p class="text-sm">Lactose, glúten, FODMAPs – diagnóstico e estratégias práticas.</p>
+        </article>
+        <article class="rounded-2xl border p-6 hover:shadow-soft dark:border-slate-800" data-animate>
+          <i class="fa-solid fa-chalkboard-user text-brand-600 text-2xl"></i>
+          <h3 class="mt-3 font-semibold">Educação Alimentar</h3>
+          <p class="text-sm">Oficinas, palestras e planos para empresas e escolas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processo -->
+  <section id="processo" class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold">Como funciona o atendimento</h2>
+      </div>
+      <ol class="grid gap-6 md:grid-cols-4">
+        <li class="rounded-2xl border p-6 dark:border-slate-800" data-animate>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white">1</span>
+          <h3 class="mt-3 font-semibold">Anamnese</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Histórico, exames, rotina e preferências.</p>
+        </li>
+        <li class="rounded-2xl border p-6 dark:border-slate-800" data-animate>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white">2</span>
+          <h3 class="mt-3 font-semibold">Metas</h3>
+          <p class="text-sm">Objetivos claros e indicadores de progresso.</p>
+        </li>
+        <li class="rounded-2xl border p-6 dark:border-slate-800" data-animate>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white">3</span>
+          <h3 class="mt-3 font-semibold">Plano</h3>
+          <p class="text-sm">Estratégia alimentar personalizada, receitas e substituições.</p>
+        </li>
+        <li class="rounded-2xl border p-6 dark:border-slate-800" data-animate>
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white">4</span>
+          <h3 class="mt-3 font-semibold">Acompanhamento</h3>
+          <p class="text-sm">Ajustes quinzenais/mensais e suporte contínuo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Depoimentos (carrossel) -->
+
+  <!-- Antes e Depois -->
+  <section id="antesDepois" class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold">Evolução ao longo do tempo</h2>
+        <p class="mt-2 text-sm text-slate-500">Imagens meramente ilustrativas. Resultados variam entre indivíduos.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <figure class="rounded-3xl overflow-hidden border dark:border-slate-800" data-animate>
+          <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=900&auto=format&fit=crop" alt="Antes: prato com alimentos ultraprocessados; Depois: prato colorido com legumes e proteínas" class="w-full h-64 object-cover" loading="lazy" />
+          <figcaption class="p-4 text-sm">Equilíbrio do prato e aumento de fibras</figcaption>
+        </figure>
+        <figure class="rounded-3xl overflow-hidden border dark:border-slate-800" data-animate>
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=900&auto=format&fit=crop" alt="Mesa com salada e proteínas magras" class="w-full h-64 object-cover" loading="lazy" />
+          <figcaption class="p-4 text-sm">Mais comida de verdade, menos rótulos</figcaption>
+        </figure>
+        <figure class="rounded-3xl overflow-hidden border dark:border-slate-800" data-animate>
+          <img src="/img/exercicio.jpg" alt="Pessoa praticando atividade física ao ar livre" class="w-full h-64 object-cover" loading="lazy" />
+          <figcaption class="p-4 text-sm">Movimento diário e constância</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 text-center" data-animate>
+        <h2 class="font-display text-3xl font-extrabold">Perguntas frequentes</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="group rounded-2xl border p-5 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50" data-animate>
+          <summary class="flex cursor-pointer select-none items-center justify-between text-left font-medium">Como é a primeira consulta? <span class="ml-3 text-slate-400 group-open:rotate-180 transition"><i class="fa-solid fa-chevron-down"></i></span></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Fazemos anamnese completa, definimos metas e alinhamos suas preferências para construir um plano viável.</p>
+        </details>
+        <details class="group rounded-2xl border p-5 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50" data-animate>
+          <summary class="flex cursor-pointer items-center justify-between font-medium">Você atende online? <span class="ml-3 text-slate-400 group-open:rotate-180 transition"><i class="fa-solid fa-chevron-down"></i></span></summary>
+          <p class="mt-2 text-sm">Sim, por videochamada segura, com os mesmos materiais da consulta presencial.</p>
+        </details>
+        <details class="group rounded-2xl border p-5 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50" data-animate>
+          <summary class="flex cursor-pointer items-center justify-between font-medium">Planos ou dietas restritivas? <span class="ml-3 text-slate-400 group-open:rotate-180 transition"><i class="fa-solid fa-chevron-down"></i></span></summary>
+          <p class="mt-2 text-sm">Trabalho com educação alimentar e ajustes progressivos. Nada de terrorismo nutricional.</p>
+        </details>
+        <details class="group rounded-2xl border p-5 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50" data-animate>
+          <summary class="flex cursor-pointer items-center justify-between font-medium">Quanto tempo para ver resultados? <span class="ml-3 text-slate-400 group-open:rotate-180 transition"><i class="fa-solid fa-chevron-down"></i></span></summary>
+          <p class="mt-2 text-sm">Resultados acontecem quando a estratégia cabe na sua vida. Em geral, 4–8 semanas para sentir mudanças consistentes.</p>
+        </details>
+        <details class="group rounded-2xl border p-5 open:bg-white/60 dark:border-slate-800 dark:open:bg-slate-900/50" data-animate>
+          <summary class="flex cursor-pointer items-center justify-between font-medium">Atende crianças e gestantes? <span class="ml-3 text-slate-400 group-open:rotate-180 transition"><i class="fa-solid fa-chevron-down"></i></span></summary>
+          <p class="mt-2 text-sm">Sim. O plano é sempre adequado à fase de vida e necessidades específicas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato / Localização -->
+  <section id="contato" class="relative py-20">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white to-brand-50 dark:from-slate-950 dark:to-slate-900"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div data-animate>
+          <h2 class="font-display text-3xl font-extrabold">Fale comigo</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-300">Agende sua consulta ou tire dúvidas. Retorno em até 24h úteis.</p>
+          <form id="formContato" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="nome" class="mb-1 block text-sm font-medium">Nome</label>
+              <input id="nome" name="nome" required class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800" />
+              <p class="mt-1 hidden text-xs text-red-600" id="erroNome">Informe seu nome.</p>
+            </div>
+            <div>
+              <label for="email" class="mb-1 block text-sm font-medium">E-mail</label>
+              <input id="email" name="email" type="email" required class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800" />
+              <p class="mt-1 hidden text-xs text-red-600" id="erroEmail">Informe um e-mail válido.</p>
+            </div>
+            <div>
+              <label for="mensagem" class="mb-1 block text-sm font-medium">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" required class="w-full rounded-xl border border-slate-300 bg-white/70 px-3 py-2 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <p class="mt-1 hidden text-xs text-red-600" id="erroMensagem">Escreva sua mensagem.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="rounded-xl bg-brand-600 px-5 py-3 text-white shadow-soft hover:bg-brand-700" type="submit">Enviar</button>
+              <a href="#" id="zapLink" target="_blank" class="rounded-xl border px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+            <p id="toast" class="sr-only" role="status" aria-live="polite">Mensagem enviada com sucesso.</p>
+          </form>
+        </div>
+        <div class="relative" data-animate>
+          <div class="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-brand-300/30 to-brand-500/30 blur-2xl"></div>
+          <iframe title="Mapa da clínica" class="h-[420px] w-full rounded-3xl border shadow-soft dark:border-slate-800" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=S%C3%A3o%20Paulo&t=m&z=12&output=embed&iwloc=near"></iframe>
+          <div class="mt-4 grid gap-3 text-sm">
+            <p><i class="fa-solid fa-location-dot text-brand-600"></i> Av. Exemplo, 123 — São Paulo/SP</p>
+            <p><i class="fa-solid fa-clock text-brand-600"></i> Seg a Sex, 9h às 19h</p>
+            <p><i class="fa-solid fa-phone text-brand-600"></i> (11) 99999-9999</p>
+            <div class="flex gap-3 mt-2">
+              <a class="hover:text-brand-600" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a class="hover:text-brand-600" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+              <a class="hover:text-brand-600" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/70 dark:border-slate-800">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-6 md:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-semibold">Dra. Nutri</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">CRN 00000 • Nutrição Clínica & Esportiva</p>
+      </div>
+      <nav class="grid gap-2 text-sm">
+        <a class="hover:text-brand-600" href="#imc">Calculadora de IMC</a>
+        <a class="hover:text-brand-600" href="#dicas">Dicas</a>
+        <a class="hover:text-brand-600" href="#servicos">Serviços</a>
+        <a class="hover:text-brand-600" href="#faq">FAQ</a>
+      </nav>
+      <div class="text-sm text-slate-500 dark:text-slate-400">
+        <p>© <span id="ano"></span> Dra. Nutri. Todos os direitos reservados.</p>
+        <p class="mt-1">As informações têm caráter educativo e não substituem acompanhamento individualizado.</p>
+      </div>
+    </div>
+  </footer>
+
+     <!-- ... fecha seção Serviços, Depoimentos, Blog, Contato e Footer ... -->
+
+    <!-- Modal Agendar -->
+    <div id="modalAgendar" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+      <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl dark:bg-slate-900 relative">
+        <button id="closeModal" class="absolute top-3 right-3 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+        <h2 class="font-display text-2xl font-bold">Agende sua consulta</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Preencha seus dados e entrarei em contato.</p>
+        <form id="formAgendar" class="mt-4 grid gap-4">
+          <input type="text" required placeholder="Nome completo" class="rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+          <input type="email" required placeholder="Email" class="rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+          <input type="tel" required placeholder="Telefone/WhatsApp" class="rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+          <textarea required placeholder="Mensagem (opcional)" rows="3" class="rounded-xl border px-3 py-2 dark:border-slate-700 dark:bg-slate-800"></textarea>
+          <button class="rounded-xl bg-brand-600 px-4 py-2 text-white hover:bg-brand-700">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Spotlight Busca -->
+    <div id="spotlight" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/70 p-4">
+      <div class="mt-20 w-full max-w-xl rounded-2xl bg-white p-4 shadow-xl dark:bg-slate-900">
+        <input id="spotlightInput" type="text" placeholder="Digite para buscar..." class="w-full rounded-xl border px-4 py-3 text-lg dark:border-slate-700 dark:bg-slate-800">
+        <ul id="spotlightResults" class="mt-3 space-y-2 text-slate-700 dark:text-slate-200"></ul>
+      </div>
+    </div>
+
+  <!-- Scripts -->
+  <script>
+  // Utils
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => document.querySelectorAll(sel);
+
+  // Animations
+  (function initAnimations(){
+    const els = $$("[data-animate]");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      })
+    },{threshold:.2});
+    els.forEach(el=>io.observe(el));
+  })();
+
+  // Theme toggle
+  (function(){
+    const btn = $("#themeToggle");
+    btn.addEventListener("click",()=>{
+      document.documentElement.classList.toggle("dark");
+      btn.setAttribute("aria-pressed", document.documentElement.classList.contains("dark"));
+    });
+  })();
+
+  // Modal
+  (function(){
+    const modal = $("#modalAgendar");
+    const openers = ["#ctaAgendarTop","#ctaAgendarHero"].map(id=>$(id));
+    const close = $("#closeModal");
+    openers.forEach(btn=>btn.addEventListener("click",()=>modal.classList.remove("hidden")));
+    close.addEventListener("click",()=>modal.classList.add("hidden"));
+    modal.addEventListener("click",e=>{ if(e.target===modal) modal.classList.add("hidden"); });
+  })();
+
+  // Spotlight (atalho "g")
+  (function(){
+    const spot=$("#spotlight"), input=$("#spotlightInput"), list=$("#spotlightResults");
+    document.addEventListener("keydown",e=>{
+      if(e.key==="g"){ e.preventDefault(); spot.classList.remove("hidden"); input.focus(); }
+      if(e.key==="Escape"){ spot.classList.add("hidden"); }
+    });
+    const items=[
+      {label:"IMC",href:"#imc"},
+      {label:"Dicas",href:"#dicas"},
+      {label:"Serviços",href:"#servicos"},
+      {label:"Depoimentos",href:"#depoimentos"},
+      {label:"Blog",href:"#blog"},
+      {label:"Contato",href:"#contato"}
+    ];
+    input.addEventListener("input",()=>{
+      const val=input.value.toLowerCase();
+      list.innerHTML="";
+      items.filter(i=>i.label.toLowerCase().includes(val)).forEach(i=>{
+        const li=document.createElement("li");
+        li.innerHTML=`<a href="${i.href}" class="block rounded-lg px-3 py-2 hover:bg-brand-50 dark:hover:bg-slate-800">${i.label}</a>`;
+        list.appendChild(li);
+      });
+    });
+  })();
+
+  // IMC Calculator
+  (function(){
+    const form=$("#formIMC");
+    const peso=$("#peso"), altura=$("#altura"), imcOut=$("#outIMC"), classOut=$("#outClass");
+    const ctx=$("#chartIMC").getContext("2d");
+    function calcIMC(peso,altura){ return peso/((altura/100)**2); }
+    function classify(imc){
+      if(imc<18.5) return "Abaixo do peso";
+      if(imc<25) return "Ideal";
+      if(imc<30) return "Sobrepeso";
+      return "Obesidade";
+    }
+    function updateChart(imc){
+      ctx.clearRect(0,0,320,80);
+      ctx.fillStyle="#16a34a";
+      const x = Math.min(300, Math.max(20, imc*10));
+      ctx.fillRect(x,20,4,40);
+    }
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      const val=calcIMC(parseFloat(peso.value),parseFloat(altura.value));
+      imcOut.textContent=val.toFixed(1);
+      const c=classify(val);
+      classOut.textContent=c;
+      updateChart(val);
+      // Abas automáticas
+      $$("#dicas [role=tabpanel]").forEach(p=>p.hidden=true);
+      $$("#dicas .tab").forEach(t=>t.dataset.active=false);
+      if(val<18.5) {$("#panel-abaixo").hidden=false;$("#tab-abaixo").dataset.active=true;}
+      else if(val<25){$("#panel-ideal").hidden=false;$("#tab-ideal").dataset.active=true;}
+      else {$("#panel-acima").hidden=false;$("#tab-acima").dataset.active=true;}
+    });
+    $("#btnReset").addEventListener("click",()=>{
+      imcOut.textContent="—";classOut.textContent="—";ctx.clearRect(0,0,320,80);
+    });
+    $("#btnSalvar").addEventListener("click",()=>{
+      localStorage.setItem("imc",imcOut.textContent);
+      alert("IMC salvo!");
+    });
+    $("#btnShare").addEventListener("click",async()=>{
+      if(navigator.share){
+        await navigator.share({title:"Meu IMC",text:`Meu IMC é ${imcOut.textContent}`,url:location.href});
+      } else alert("Compartilhamento não suportado");
+    });
+  })();
+
+  // Tabs (Dicas manual)
+  (function(){
+    const tabs=$$("#dicas .tab");
+    tabs.forEach(t=>t.addEventListener("click",()=>{
+      tabs.forEach(x=>x.dataset.active=false);
+      $$("#dicas [role=tabpanel]").forEach(p=>p.hidden=true);
+      t.dataset.active=true;
+      $("#panel-"+t.dataset.key).hidden=false;
+    }));
+  })();
+
+  // Depoimentos carrossel simples
+  (function(){
+    const slides=$$("#depoimentos .slide");
+    if(!slides.length) return;
+    let idx=0;
+    setInterval(()=>{
+      slides.forEach((s,i)=>s.classList.toggle("hidden",i!==idx));
+      idx=(idx+1)%slides.length;
+    },5000);
+  })();
+
+  // Footer ano
+  $("#year").textContent=new Date().getFullYear();
+
+  </script>
+</body>
+</html>
